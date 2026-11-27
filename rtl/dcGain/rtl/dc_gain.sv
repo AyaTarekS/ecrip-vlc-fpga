@@ -11,12 +11,8 @@ module dc_gain(
     cp_frame_t dc_gain_frame_q, dc_gain_frame_next;
     cp_frame_t temp;
 
-    genvar n;
-    generate
-        for (n = 0; n < IFFT_BINS; n = n + 1) begin : adding_block
-            adder #(.INPUT_WIDTH(FIXED_PR_IFFT_SUM),.OUTPUT_WIDTH(FIXED_PR_IFFT_SUM))gain(.a(cp_in[(n*FIXED_PR_IFFT_SUM) +: FIXED_PR_IFFT_SUM]),.b(DC_VALUE),.sum(temp));
-        end
-    endgenerate
+ 
+    adder #(.INPUT_WIDTH(CYCLIC_PREFIX_WIDTH),.OUTPUT_WIDTH(CYCLIC_PREFIX_WIDTH))gain(.a(cp_in),.b(DC_VALUE),.sum(temp));
     
 
     always_ff @(posedge clk or negedge rst_n)begin

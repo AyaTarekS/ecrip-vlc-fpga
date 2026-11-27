@@ -2,25 +2,22 @@ import ofdm_pkg::*;
 module ecrip(
     input logic clk,
     input logic rst_n,
-    input o_frame_t real_frame,
-    input o_frame_t imaj_frame,
+    input quan_ifft_word_t real_frame,
+    input quan_ifft_word_t imaj_frame,
     input logic valid,
-    output comb_frame_t combined_frame,
+    output ecrip_word_t combined_frame,
     output logic ready
 );
 
-    comb_frame_t combined_frame_q;
-    comb_frame_t combined_frame_next;
-    comb_frame_t temp;
+    ecrip_word_t combined_frame_q;
+    ecrip_word_t combined_frame_next;
+    ecrip_word_t temp;
     logic ready_next, ready_q;
 
 
-    genvar n;
-    generate;
-        for(n=0;n<IFFT_BINS;n++)begin : COMBINATION
-            adder frame_adder (.a(real_frame[(n*FIXED_PR_IFFT) +: FIXED_PR_IFFT]),.b(imaj_frame[(n*FIXED_PR_IFFT) +: FIXED_PR_IFFT]),.sum(temp[(n*FIXED_PR_IFFT_SUM) +: FIXED_PR_IFFT_SUM]));   
-        end  
-    endgenerate 
+
+    adder #(.INPUT_WIDTH(ECRIP_WIDTH),.OUTPUT_WIDTH(ECRIP_WIDTH))frame_adder (.a(real_frame),.b(imaj_frame),.sum(temp));   
+ 
 
     //current state logic 
     always_ff @( posedge clk or negedge rst_n ) begin
