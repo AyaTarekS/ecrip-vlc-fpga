@@ -1,18 +1,18 @@
 import ofdm_pkg::*;
 module ecrip_tb;
     logic clk , rst_n;
-    o_frame_t real_frame;
-    o_frame_t imaj_frame;
+    quan_ifft_word_t real_frame;
+    quan_ifft_word_t imaj_frame;
     logic valid;
-    comb_frame_t combined_frame;
+    ecrip_word_t combined_frame;
     logic ready;
 
-    i_word_t real_queue [IFFT_BINS];
-    i_word_t imaj_queue [IFFT_BINS];
-    comb_frame_t combined_queue [$];
-    comb_frame_t golden_queue[$];
-    combined_word_t golden_word;
-    comb_frame_t golden_data;
+    quan_ifft_word_t real_queue [IFFT_BINS];
+    quan_ifft_word_t imaj_queue [IFFT_BINS];
+    ecrip_word_t combined_queue [$];
+    ecrip_word_t golden_queue[$];
+    ecrip_word_t golden_word;
+    ecrip_word_t golden_data;
     int correct_data, error_data;
 
     initial begin
@@ -49,9 +49,9 @@ module ecrip_tb;
                 // combined_queue[k] = golden_word;
             end
             for (int j=0;j<IFFT_BINS;j++)begin
-                real_frame[(j*FIXED_PR_IFFT) +: FIXED_PR_IFFT] = real_queue[j];
-                imaj_frame[(j*FIXED_PR_IFFT) +: FIXED_PR_IFFT] = imaj_queue[j];
-                golden_data[(j*FIXED_PR_IFFT_SUM) +: FIXED_PR_IFFT_SUM] = golden_model(real_queue[j], imaj_queue[j]);
+                real_frame = real_queue[j];
+                imaj_frame = imaj_queue[j];
+                golden_data = golden_model(real_queue[j], imaj_queue[j]);
             end
             golden_queue.push_back(golden_data);
             @(posedge clk);
@@ -66,8 +66,8 @@ module ecrip_tb;
         end
     endtask
 
-    function automatic combined_word_t golden_model(input i_word_t real_word, input i_word_t imaj_word);
-        combined_word_t golden_word = real_word + imaj_word;
+    function automatic ecrip_word_t golden_model(input i_word_t real_word, input i_word_t imaj_word);
+        ecrip_word_t golden_word = real_word + imaj_word;
         return(golden_word);
     endfunction
 

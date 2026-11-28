@@ -1,18 +1,18 @@
 import ofdm_pkg::*;
 module ecrip_tb;
     logic clk , rst_n;
-    o_frame_t real_frame;
-    o_frame_t imaj_frame;
+    ifft_word_t real_frame;
+    ifft_word_t imaj_frame;
     logic valid;
-    comb_frame_t combined_frame;
+    ecrip_word_t combined_frame;
     logic ready;
 
     i_word_t real_queue [IFFT_BINS];
     i_word_t imaj_queue [IFFT_BINS];
-    comb_frame_t combined_queue [$];
-    comb_frame_t golden_queue[$];
-    combined_word_t golden_word;
-    comb_frame_t golden_data;
+    ecrip_word_t combined_queue [$];
+    ecrip_word_t golden_queue[$];
+    ecrip_word_t golden_word;
+    ecrip_word_t golden_data;
     int correct_data, error_data;
 
     initial begin
@@ -66,8 +66,8 @@ module ecrip_tb;
         end
     endtask
 
-    function automatic combined_word_t golden_model(input i_word_t real_word, input i_word_t imaj_word);
-        combined_word_t golden_word = real_word + imaj_word;
+    function automatic ecrip_word_t golden_model(input i_word_t real_word, input i_word_t imaj_word);
+        ecrip_word_t golden_word = real_word + imaj_word;
         return(golden_word);
     endfunction
 
