@@ -1,1 +1,1 @@
-../rtl/pam.sv
+../rtl/cyclic_prefix.sv

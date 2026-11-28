@@ -1,1 +1,1 @@
-../tb/pam_tb.sv
+../tb/cyclic_prefix_tb.sv
