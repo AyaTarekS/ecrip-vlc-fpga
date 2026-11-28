@@ -66,7 +66,7 @@ module ecrip_tb;
         end
     endtask
 
-    function automatic ecrip_word_t golden_model(input i_word_t real_word, input i_word_t imaj_word);
+    function automatic ecrip_word_t golden_model(input quan_ifft_word_t real_word, input quan_ifft_word_t imaj_word);
         ecrip_word_t golden_word = real_word + imaj_word;
         return(golden_word);
     endfunction
@@ -86,8 +86,10 @@ module ecrip_tb;
 
             end
         end
+        $display("_____________________________________________________________");
         $display("the output of the system -> correct items: %0d", correct_data);
         $display("the output of the system -> error items  : %0d", error_data);
+        $display("_____________________________________________________________");
 
 
 

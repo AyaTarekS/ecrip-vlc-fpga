@@ -16,7 +16,7 @@ module ecrip(
 
 
 
-    adder #(.INPUT_WIDTH(ECRIP_WIDTH),.OUTPUT_WIDTH(ECRIP_WIDTH))frame_adder (.a(real_frame),.b(imaj_frame),.sum(temp));   
+    adder #(.INPUT_WIDTH(FIXED_PR_IFFT),.OUTPUT_WIDTH(ECRIP_WIDTH))frame_adder (.a(real_frame),.b(imaj_frame),.sum(temp));   
  
 
     //current state logic 
