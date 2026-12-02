@@ -1,1 +1,1 @@
-../tb/ecrip_tb.sv
+../tb/dc_gain_tb.sv
