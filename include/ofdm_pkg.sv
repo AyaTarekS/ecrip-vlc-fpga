@@ -16,13 +16,15 @@ package ofdm_pkg;
      
     parameter int CYCLIC_PREFIX_WIDTH = (CYCLIC_PREFIX + ECRIP_WIDTH);
 
-    parameter logic signed [CYCLIC_PREFIX_WIDTH-1] DC_VALUE = 11'h100; 
+    parameter int OFDM_WIDTH = CYCLIC_PREFIX_WIDTH + 1;
+
+    parameter logic signed [CYCLIC_PREFIX_WIDTH-1:0] DC_VALUE = 11'sh400; 
 
 
-    typedef logic signed [SYMBOL_WIDTH-1:0] symbol_t;
-    typedef logic signed [IFFT_WIDTH-1:0] ifft_word_t;
-    typedef logic signed [FIXED_PR_IFFT-1:0] quan_ifft_word_t;
-    typedef logic signed [ECRIP_WIDTH-1:0] ecrip_word_t;
+    typedef logic signed [SYMBOL_WIDTH-1:0]        symbol_t;
+    typedef logic signed [IFFT_WIDTH-1:0]          ifft_word_t;
+    typedef logic signed [FIXED_PR_IFFT-1:0]       quan_ifft_word_t;
+    typedef logic signed [ECRIP_WIDTH-1:0]         ecrip_word_t;
     typedef logic signed [CYCLIC_PREFIX_WIDTH-1:0] cp_frame_t;
-    
+    typedef logic signed [OFDM_WIDTH-1:0]          ofdm_frame_t;
 endpackage
