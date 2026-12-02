@@ -1,6 +1,6 @@
 package ofdm_pkg;
     parameter int MODULATION_BITS = 3;
-    parameter int SYMBOL_WIDTH = 4; //signed bits
+    parameter int SYMBOL_WIDTH = 8; //signed bits
     parameter int SYMBOL_NUM = 16;
     parameter int IFFT_BINS = 64;
     parameter int IFFT_RADIX = 2;

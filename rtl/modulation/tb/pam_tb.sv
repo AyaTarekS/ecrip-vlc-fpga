@@ -63,14 +63,17 @@ module pam_tb ();
     function symbol_t golden_model(input logic [MODULATION_BITS-1:0] in);
         symbol_t golden_data;
         case(in)
-            3'd0: golden_data = -4'sd7;
-            3'd1: golden_data = -4'sd5;
-            3'd3: golden_data = -4'sd3;
-            3'd2: golden_data = -4'sd1;
-            3'd6: golden_data = 4'sd1;
-            3'd7: golden_data = 4'sd3;
-            3'd5: golden_data = 4'sd5;
-            3'd4: golden_data = 4'sd7;
+                3'b000: golden_data = -8'sd98;
+                3'b001: golden_data = -8'sd70;
+                3'b011: golden_data = -8'sd42;
+                3'b010: golden_data = -8'sd14;
+
+                3'b110: golden_data =  8'sd14;
+                3'b111: golden_data =  8'sd42;
+                3'b101: golden_data =  8'sd70;
+                3'b100: golden_data =  8'sd98;
+
+                default: golden_data <= '0;
         endcase
         return(golden_data);
     endfunction
@@ -83,11 +86,12 @@ module pam_tb ();
                 correct_data++;
             else begin
                 error_data++;
-                $display("the data corrupted %0d in index %0d with ready flag %0b", queue[i].pam_symbol ,  i , queue[i].ready);
+                $display("the data corrupted: %0d and expected data: %0d in index %0d with ready flag %0b ", queue[i].pam_symbol, golden_data ,  i , queue[i].ready);
             end
         end
+        $display("______________________________________________");
         $display("the output of the system -> correct items: %0d", correct_data);
         $display("the output of the system -> error items  : %0d", error_data);
-       
+        $display("______________________________________________");
     endtask
 endmodule
