@@ -7,6 +7,14 @@ package ofdm_pkg;
     parameter int IFFT_STAGES = $clog2(IFFT_BINS);
     parameter int CYCLIC_PREFIX = 2;
     parameter int FIXED_PR_IFFT = 8; // FIXED POINT REPRESENTATION
+    parameter int NORMALIZED_BITS = 6;
+    parameter int FLOATING_BITS = 6;
+    // FLOAT32 REPRESENTATION -> x=(-1)^S*(1.M)*2^{E-127}
+    parameter int MANTISSA = 23;
+    parameter int BAIS = 127;
+
+    parameter int MAX_VALUE = 2^(FIXED_PR_IFFT-1);
+    parameter int MIN_VALUE = -(2^(FIXED_PR_IFFT-1) - 1);
 
     // IFFT INPUT IMAJ,REAL -> TO CONSTRUCTE REAL 32 -> 8*4 AS SYMBOLS
 
@@ -19,6 +27,8 @@ package ofdm_pkg;
     parameter int OFDM_WIDTH = CYCLIC_PREFIX_WIDTH + 1;
 
     parameter logic signed [CYCLIC_PREFIX_WIDTH-1:0] DC_VALUE = 11'sh400; 
+
+
 
 
     typedef logic signed [SYMBOL_WIDTH-1:0]        symbol_t;
